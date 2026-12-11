@@ -24,11 +24,26 @@
   ol.rec > li { margin:.8rem 0; }
   .src { font-size:.82rem; word-break:break-all; color:var(--muted); }
   footer { margin-top:3rem; color:var(--muted); font-size:.85rem; }
+  .topbar { position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line); }
+  .topbar div { max-width:860px; margin:0 auto; padding:.55rem 1.25rem; font-size:.88rem; display:flex; flex-wrap:wrap; gap:.4rem 1rem; }
+  .topbar a { text-decoration:none; }
+  .topbar .home { font-weight:600; margin-right:.5rem; }
+  .toc { border:1px solid var(--line); border-radius:8px; padding:.8rem 1.2rem; margin:1.2rem 0; font-size:.93rem; }
+  .toc ol { margin:.3rem 0 0; padding-left:1.3rem; } .toc li { margin:.15rem 0; }
+  h2, h3 { scroll-margin-top:3.2rem; }
+  .totop { font-size:.82rem; font-weight:normal; margin-left:.6rem; }
 </style>
 </head>
 <body>
+<nav class="topbar"><div>
+  <a class="home" href="../">← All research</a>
+  <a href="#recommendations">Recommendations</a>
+  <a href="#comparison">Comparison</a>
+  <a href="#memory-prices">Memory prices</a>
+  <a href="#details">Options in detail</a>
+</div></nav>
 <main>
-<h1>Local AI box for about $5,000</h1>
+<h1 id="top">Local AI box for about $5,000</h1>
 <p class="sub">Buyer's research as of December 2026: MSI EdgeXpert vs DGX Spark, Strix Halo, Mac Studio and GPU builds. Items in <span class="u">italic amber</span> are unverified or estimated.</p>
 
 <div class="box">
@@ -42,7 +57,22 @@
 An RTX PRO 6000 is out of reach at this budget.
 </div>
 
-<h2>Recommendations by use case</h2>
+<div class="toc"><strong>Contents</strong>
+<ol>
+<li><a href="#recommendations">Recommendations by use case</a></li>
+<li><a href="#comparison">Comparison table</a></li>
+<li><a href="#memory-prices">Memory prices</a></li>
+<li><a href="#details">The options in detail</a>
+  <ol>
+  <li><a href="#msi">MSI EdgeXpert</a></li>
+  <li><a href="#spark">NVIDIA DGX Spark</a></li>
+  <li><a href="#strix">AMD Strix Halo</a></li>
+  <li><a href="#mac">Apple Mac Studio</a></li>
+  <li><a href="#gpu">GPU builds</a></li>
+  </ol></li>
+</ol></div>
+
+<h2 id="recommendations">Recommendations by use case<a class="totop" href="#top">↑ top</a></h2>
 <ol class="rec">
 <li><strong>Big MoE models (gpt-oss-120b) for chat, coding or agents, quietly:</strong> <b>Mac Studio M5 Max 128GB</b>. Best measured gpt-oss-120b speed in budget (~75–79 tok/s, about 1.5× a GB10 or Strix Halo), near-silent, low power. Trade-offs: no CUDA, and 128GB is too small for Qwen 235B.</li>
 <li><strong>Cheapest box that still runs 120B-class MoE:</strong> <b>Strix Halo 128GB</b> (GMKtec EVO-X2 or Framework Desktop), ~$3,300–3,650. ~42–45 tok/s on gpt-oss-120b, and the only in-budget box with a measured single-unit Qwen3-235B result (Q3, 11–17 tok/s). Use llama.cpp on Vulkan; expect ROCm friction beyond inference.</li>
@@ -51,7 +81,7 @@ An RTX PRO 6000 is out of reach at this budget.
 <li><strong>Avoid:</strong> RTX 5090 builds (unclear price, 32GB too small for 70B at good quality), RTX PRO 6000 (2–3× the budget), and waiting for prices to fall (TrendForce doesn't expect DRAM to level off before H2 2027).</li>
 </ol>
 
-<h2>Comparison</h2>
+<h2 id="comparison">Comparison<a class="totop" href="#top">↑ top</a></h2>
 <div class="tbl"><table>
 <tr><th>Option</th><th>Price (Dec 2026, approx.)</th><th>Memory / bandwidth</th><th>gpt-oss-120b decode</th><th>Llama 3.3 70B (Q4)</th><th>Qwen3 235B MoE</th><th>Software</th><th>Power / noise</th><th>Best at</th></tr>
 <tr><td>MSI EdgeXpert 128GB</td><td>~$4,000–5,300 street (volatile; list up to $8k)</td><td>128GB / 273 GB/s</td><td>~46–59 tok/s (as Spark)</td><td>~4–5 tok/s</td><td><span class="u">single unit unverified</span>; 2 units 12–25</td><td>CUDA, vLLM, SGLang, TRT-LLM, llama.cpp</td><td>≤~200 W; <span class="u">MSI noise unmeasured</span></td><td>CUDA dev, fine-tuning</td></tr>
@@ -64,7 +94,7 @@ An RTX PRO 6000 is out of reach at this budget.
 </table></div>
 <p class="sub">Benchmarks come from mixed builds, quantizations and context lengths, often community sources. Use them for ordering, not exact figures. Prices are snapshots from mid-2026 to November 2026; check the live price before ordering.</p>
 
-<h2>Memory prices</h2>
+<h2 id="memory-prices">Memory prices<a class="totop" href="#top">↑ top</a></h2>
 <ul>
 <li><b>DRAM contract prices still rising.</b> TrendForce forecast conventional DRAM up 10–15% QoQ for Q4 2026 (15–20% incl. HBM) (<a href="https://www.trendforce.com/presscenter/news/20260930-13258.html">TrendForce</a>, <a href="https://www.techpowerup.com/353292/ai-server-demand-sustains-memory-contract-price-increases-in-4q26-while-consumer-side-pressure-persists">TechPowerUp</a>); a later item says ~20% (<a href="https://www.trendforce.com/news/2026/10/20/news-dram-prices-seen-rising-20-qoq-in-4q26-despite-slower-gains-ai-demand">TrendForce News</a>). Secondary reports cite another 3–8% in Q1 2027 and levelling in H2 2027 <span class="u">(not verified against the primary report)</span>.</li>
 <li><b>DGX Spark:</b> $3,999 at launch → $4,699 in Feb 2026 (<a href="https://www.tomshardware.com/desktops/mini-pcs/nvidia-dgx-spark-gets-18-percent-price-increase-as-memory-shortages-bite-founders-edition-now-usd4-699-up-from-usd3-999">Tom's Hardware</a>) → ~$6,950 for 128GB by October; new 64GB model from $4,999 (<a href="https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/?type=News">ServeTheHome</a>).</li>
@@ -75,9 +105,9 @@ An RTX PRO 6000 is out of reach at this budget.
 </ul>
 <p>Takeaways: memory capacity now costs more than compute; quoted prices go stale in weeks; waiting probably won't help before late 2027; owning 128GB matters more than a year ago, because 128GB tiers are the ones being cut or repriced.</p>
 
-<h2>The options in detail</h2>
+<h2 id="details">The options in detail<a class="totop" href="#top">↑ top</a></h2>
 
-<h3>1. MSI EdgeXpert (GB10, DGX Spark-class)</h3>
+<h3 id="msi">1. MSI EdgeXpert (GB10, DGX Spark-class)</h3>
 <ul>
 <li><b>What it is:</b> MSI's GB10 mini workstation: same NVIDIA GB10 Grace Blackwell chip and DGX OS as the Spark, 128GB LPDDR5X, 4TB SSD (SKUs EDGEXPERT-11SUS, 12S, 13S). A 64GB model was announced Oct 2, 2026, shipping Oct 23, no public price (<a href="https://www.techpowerup.com/353341/msi-extends-edgexpert-lineup-with-64-gb-model">TechPowerUp</a>, <a href="https://www.guru3d.com/story/msi-adds-64gb-model-to-its-nvidia-gb10-edgexpert-ai-desktop/">Guru3D</a>).</li>
 <li><b>Price — no single settled figure:</b> launched "from $2,999" (<a href="https://www.notebookcheck.net/MSI-EdgeXpert-AI-mini-PC-based-on-Nvidia-s-DGX-Spark-platform-starts-at-2-999-with-limited-availability.1146044.0.html">Notebookcheck</a>); Amazon $4,767 on Jul 31, 2026 vs a 30-day norm of ~$5,261 (<a href="https://www.technobezz.com/best/msi-edgexpert-ai-mini-desktop-drops-to-4767-15-on-amazon">Technobezz</a>); Newegg $3,985.99 and $4,699 (<a href="https://www.newegg.com/p/N82E16883151802">Newegg</a>); Staples $8,049 (<a href="https://www.staples.com/msi-edgexpert-desktop-computer-nvidia-gb10-grace-blackwell-128gb-ram-4tb-ssd-dgx-os-edgexpert12s/product_24702494">Staples</a>).</li>
@@ -85,7 +115,7 @@ An RTX PRO 6000 is out of reach at this budget.
 <li><b>Performance, software, power:</b> same as DGX Spark below. MSI uses its own chassis and cooling; <span class="u">no separate noise measurements found</span>.</li>
 </ul>
 
-<h3>2. NVIDIA DGX Spark</h3>
+<h3 id="spark">2. NVIDIA DGX Spark</h3>
 <ul>
 <li><b>Price:</b> 128GB ~$6,950 (reported Oct 2026); 64GB $4,999 (<a href="https://www.servethehome.com/nvidia-dgx-spark-64gb-launched-and-big-128gb-gb10-price-increases/?type=News">ServeTheHome</a>, <a href="https://www.theregister.com/a/5300622">The Register</a>). <span class="u">Exact effective date of $6,950 unconfirmed.</span></li>
 <li><b>Memory:</b> 128GB LPDDR5X at 273 GB/s (<a href="https://verdictbits.com/reviews/dgx-spark-benchmarks/">Verdictbits</a>). <span class="u">64GB model bandwidth not found.</span></li>
@@ -97,7 +127,7 @@ An RTX PRO 6000 is out of reach at this budget.
 <li><b>Good for:</b> CUDA development and fine-tuning (NVIDIA cites ~5,079 tok/s peak QLoRA throughput on Llama 3.3 70B, a vendor figure — <a href="https://developer.nvidia.com/blog/how-nvidia-dgx-sparks-performance-enables-intensive-ai-tasks">NVIDIA</a>) and MoE inference. Poor for dense 70B chat.</li>
 </ul>
 
-<h3>3. AMD Strix Halo (Ryzen AI Max+ 395, 128GB)</h3>
+<h3 id="strix">3. AMD Strix Halo (Ryzen AI Max+ 395, 128GB)</h3>
 <ul>
 <li><b>Prices:</b> Framework Desktop 128GB $3,449 (<a href="https://www.phoronix.com/news/framework-desktop-gorgon-halo">Phoronix</a>); GMKtec EVO-X2 128GB/2TB ~$3,649 on Amazon, 128GB/1TB variant ~$150 less (<a href="https://www.notebookcheck.net/GMKtec-releases-cheaper-AMD-Strix-Halo-desktop-with-128-GB-RAM-and-96-GB-VRAM.1345433.0.html">Notebookcheck</a>); Newegg EVO-X2 $3,299.99 (<a href="https://www.newegg.com/gmktec-barebone-systems-mini-pc-amd-ryzen-ai-max-395-evo-x2-128-2t/p/2SW-007C-00016">Newegg</a>); Corsair $3,399 (<a href="https://www.tomshardware.com/desktops/mini-pcs/corsairs-strix-halo-ai-workstation-300-gets-even-more-expensive-amid-the-rampocalypse-ryzen-ai-max-395-flagship-now-sits-at-usd3-399">Tom's Hardware</a>).</li>
 <li><b>Memory:</b> 128GB LPDDR5X, ~96GB assignable to GPU; ~256 GB/s on paper, ~215 GB/s used in community math (<a href="https://github.com/visorcraft/strix-halo-llm-perf">visorcraft</a>).</li>
@@ -109,7 +139,7 @@ An RTX PRO 6000 is out of reach at this budget.
 <li><b>Good for:</b> cheapest 128GB box for MoE models in llama.cpp. Weak for fine-tuning.</li>
 </ul>
 
-<h3>4. Apple Mac Studio</h3>
+<h3 id="mac">4. Apple Mac Studio</h3>
 <ul>
 <li><b>Line-up:</b> M3 Ultra and M4 Max replaced by M5 Max and M5 Ultra in Aug 2026 (<a href="https://9to5mac.com/2026/08/25/apple-unveils-next-generation-mac-studio-with-m5-max-and-m5-ultra/">9to5Mac</a>).
   <ul>
@@ -126,7 +156,7 @@ An RTX PRO 6000 is out of reach at this budget.
 <li><b>Good for:</b> quiet, high-bandwidth inference. Not the standard fine-tuning platform.</li>
 </ul>
 
-<h3>5. GPU builds</h3>
+<h3 id="gpu">5. GPU builds</h3>
 <ul>
 <li><b>2× RTX 3090 (48GB total, 936 GB/s each):</b> ~$1,540–1,660 per used card (<a href="https://openclawdc.com/gear/rtx-3090/">OpenClawDC</a>), ~$3,300 for two before the host. Llama 3.3 70B Q4_K_M: 16–19.5 tok/s layer split, 31.9 tensor split in llama.cpp (<a href="https://computingforgeeks.com/build-dual-rtx-3090-llm/">ComputingForGeeks</a>); Q5 vLLM TP=2: 13.8 tok/s (<a href="https://bestllmfor.com/best/dual-rtx-3090-budget-rig/">BestLLMfor</a>). gpt-oss-120b (~60GB) and Qwen 235B don't fit without CPU offload. Full CUDA, vLLM, ExLlama. Loud, power-hungry; Founders Edition memory can hit 100–110 °C.</li>
 <li><b>RTX 5090 (32GB):</b> US street price unclear — $9,400 seen in October (<a href="https://tech-insider.org/rtx-5090-price-vs-rtx-pro-5500-32gb-vs-84gb-2026/">Tech Insider</a>), EU above €5,000 (<a href="https://www.guru3d.com/story/geforce-rtx-5090-street-prices-in-eu-now-exceed/">Guru3D</a>), early-December reports of falling prices (<a href="https://en.gamegpu.com/news/zhelezo/nvidia-geforce-rtx-5090-podeshevela-na-14-9-na-fone-rosta-tsen-na-amd-radeon-rx-9060-xt">GameGPU</a>). 70B only fits at Q2–Q3, ~22–28 tok/s (<a href="https://markaicode.com/benchmarks/open-webui-llama-33-rtx-5090-tokens-per-second-benchmark/">Markaicode</a>, <span class="u">small blog</span>). A 5090 PC peaked ~570 W and was loud (MacStories).</li>
